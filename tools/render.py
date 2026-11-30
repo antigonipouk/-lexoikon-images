@@ -23,7 +23,7 @@ def to_html(src: str) -> str:
 
 async def main(inp, out, w, h):
     html = to_html(pathlib.Path(inp).read_text())
-    tmp = pathlib.Path(out).with_suffix(".html")
+    tmp = pathlib.Path(out).resolve().with_suffix(".html")
     tmp.write_text(html)
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--allow-file-access-from-files"])
